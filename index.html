@@ -764,6 +764,56 @@
         --shadow-hover: 6px 6px 0 var(--black);
       }
     }
+
+    /* ─── MODAL ─── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(26,26,46,.6);
+      z-index: 9999; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--white); border: var(--outline); border-radius: 20px;
+      box-shadow: 8px 8px 0 var(--black); max-width: 520px; width: 100%;
+      max-height: 90vh; overflow-y: auto; padding: 40px 32px 32px; position: relative;
+    }
+    .modal-close {
+      position: absolute; top: 12px; right: 16px; background: none; border: none;
+      font-size: 28px; cursor: pointer; color: var(--black); line-height: 1;
+    }
+    .modal h2 { font-family: 'Nunito', sans-serif; font-size: 24px; font-weight: 900; margin-bottom: 4px; }
+    .modal-tariff { font-size: 14px; color: var(--red); font-weight: 700; margin-bottom: 24px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block; font-size: 13px; font-weight: 700; color: var(--black);
+      margin-bottom: 6px;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 12px 14px; border: 2px solid var(--black); border-radius: 10px;
+      font-family: 'Comfortaa', sans-serif; font-size: 14px; background: var(--cream);
+      outline: none; transition: border-color .2s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--red);
+    }
+    .form-group textarea { resize: vertical; min-height: 70px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .checkbox-group { display: flex; flex-wrap: wrap; gap: 16px; }
+    .checkbox-group label {
+      display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600;
+      cursor: pointer;
+    }
+    .checkbox-group input[type="checkbox"] {
+      width: 18px; height: 18px; accent-color: var(--red); cursor: pointer;
+    }
+    .form-consent {
+      display: flex; align-items: flex-start; gap: 8px; margin: 20px 0;
+      font-size: 12px; color: var(--gray); line-height: 1.5;
+    }
+    .form-consent input { margin-top: 2px; width: 16px; height: 16px; accent-color: var(--red); flex-shrink: 0; }
+    .modal .btn { width: 100%; text-align: center; font-size: 16px; }
+    .form-success { text-align: center; padding: 40px 20px; }
+    .form-success h2 { color: var(--green); margin-bottom: 12px; }
+    .form-success p { color: var(--gray); font-size: 15px; }
   </style>
 </head>
 <body>
@@ -1356,7 +1406,7 @@
           <li><span class="cross">&#10007;</span> Групповые разборы</li>
           <li><span class="cross">&#10007;</span> Поддержка куратора</li>
         </ul>
-        <a class="btn btn-outline btn-pulse" href="#">Выбрать тариф</a>
+        <a class="btn btn-outline btn-pulse" href="#" onclick="openModal('Самостоятельно — 8 900 ₽');return false">Выбрать тариф</a>
       </div>
       <div class="price-card featured">
         <div class="price-badge">Популярный</div>
@@ -1370,7 +1420,7 @@
           <li><span class="check">&#10003;</span> Групповые разборы с экспертами</li>
           <li><span class="check">&#10003;</span> Telegram-сообщество участниц</li>
         </ul>
-        <a class="btn btn-pulse" href="#">Выбрать тариф</a>
+        <a class="btn btn-pulse" href="#" onclick="openModal('С групповой поддержкой — 15 900 ₽');return false">Выбрать тариф</a>
       </div>
       <div class="price-card">
         <div class="price-name">Личное ведение</div>
@@ -1383,7 +1433,7 @@
           <li><span class="check">&#10003;</span> Групповые разборы с экспертами</li>
           <li><span class="check">&#10003;</span> Индивидуальные консультации</li>
         </ul>
-        <a class="btn btn-outline btn-pulse" href="#">Выбрать тариф</a>
+        <a class="btn btn-outline btn-pulse" href="#" onclick="openModal('Личное ведение — 59 900 ₽');return false">Выбрать тариф</a>
       </div>
     </div>
   </div>
@@ -1431,10 +1481,89 @@
   <div class="container">
     <h2>Победи холодильник — начни 18 мая</h2>
     <p>6 недель: еда, привычки, твоё тело. Не потому что ты села на диету — потому что изменилась ты.</p>
-    <a class="btn btn-pulse" href="#">Записаться на курс</a>
+    <a class="btn btn-pulse" href="#" onclick="openModal('');return false">Записаться на курс</a>
     <div class="cta-note">Осталось мест: 49 · Старт 18 мая · до 29 июня 2026</div>
   </div>
 </section>
+
+<!-- ─── MODAL FORM ─── -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <div id="modal-form-content">
+      <h2>Записаться на курс</h2>
+      <div class="modal-tariff" id="modal-tariff"></div>
+      <form id="signup-form" onsubmit="submitForm(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Имя *</label>
+            <input type="text" name="first_name" required placeholder="Анна" />
+          </div>
+          <div class="form-group">
+            <label>Фамилия *</label>
+            <input type="text" name="last_name" required placeholder="Иванова" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Город *</label>
+          <input type="text" name="city" required placeholder="Москва" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Телефон *</label>
+            <input type="tel" name="phone" required placeholder="+7 (999) 123-45-67" />
+          </div>
+          <div class="form-group">
+            <label>E-mail *</label>
+            <input type="email" name="email" required placeholder="anna@mail.ru" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Предпочтительный способ связи</label>
+          <div class="checkbox-group">
+            <label><input type="checkbox" name="contact" value="whatsapp" /> WhatsApp</label>
+            <label><input type="checkbox" name="contact" value="telegram" /> Telegram</label>
+            <label><input type="checkbox" name="contact" value="max" /> Max</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Как узнали о нас?</label>
+          <select name="source">
+            <option value="" disabled selected>Выберите вариант</option>
+            <option value="instagram">Instagram</option>
+            <option value="telegram">Telegram</option>
+            <option value="friends">Рекомендация знакомых</option>
+            <option value="doctor">От врача</option>
+            <option value="search">Поиск в интернете</option>
+            <option value="youtube">YouTube</option>
+            <option value="other">Другое</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Ваш возраст</label>
+            <input type="number" name="age" min="18" max="99" placeholder="35" />
+          </div>
+          <div class="form-group"></div>
+        </div>
+        <div class="form-group">
+          <label>Ваш запрос</label>
+          <textarea name="request" placeholder="Расскажите, чего вы ждёте от курса"></textarea>
+        </div>
+        <div class="form-consent">
+          <input type="checkbox" id="consent" required />
+          <label for="consent">Я даю согласие на обработку персональных данных в соответствии с политикой конфиденциальности</label>
+        </div>
+        <button type="submit" class="btn btn-pulse">Отправить заявку</button>
+      </form>
+    </div>
+    <div id="modal-success" class="form-success" style="display:none">
+      <h2>Заявка отправлена!</h2>
+      <p>Мы свяжемся с вами в ближайшее время. Спасибо за доверие!</p>
+      <button class="btn" onclick="closeModal()" style="margin-top:24px">Закрыть</button>
+    </div>
+  </div>
+</div>
 
 <!-- ─── FOOTER ─── -->
 <footer>
@@ -1466,6 +1595,31 @@
   }, { threshold: 0.15 });
 
   document.querySelectorAll('.animate-in').forEach(el => observer.observe(el));
+
+  // Modal
+  function openModal(tariff) {
+    document.getElementById('modal-tariff').textContent = tariff;
+    document.getElementById('modal-form-content').style.display = '';
+    document.getElementById('modal-success').style.display = 'none';
+    document.getElementById('signup-form').reset();
+    document.getElementById('modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeModal();
+  });
+  function submitForm(e) {
+    e.preventDefault();
+    document.getElementById('modal-form-content').style.display = 'none';
+    document.getElementById('modal-success').style.display = '';
+  }
 </script>
 </body>
 </html>
