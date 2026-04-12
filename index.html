@@ -1550,10 +1550,10 @@
           <label>Ваш запрос</label>
           <textarea name="request" placeholder="Расскажите, чего вы ждёте от курса"></textarea>
         </div>
-        <div class="form-group">
-          <div class="checkbox-group">
-            <label><input type="checkbox" name="installment" value="yes" /> Нужна рассрочка</label>
-          </div>
+        <div class="form-group" style="background:var(--yellow);padding:14px 18px;border-radius:12px;border:2px solid var(--black)">
+          <label style="display:flex;align-items:center;gap:10px;font-size:15px;font-weight:800;color:var(--black);cursor:pointer;margin:0">
+            <input type="checkbox" name="installment" value="yes" style="width:20px;height:20px;accent-color:var(--red)" /> Нужна рассрочка
+          </label>
         </div>
         <div class="form-consent">
           <input type="checkbox" id="consent" required />
