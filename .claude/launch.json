@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "landing",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["server.mjs"],
+      "port": 3457
+    },
+    {
+      "name": "astro-dev",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-lc", "cd /Users/sergeyvasilyev/Documents/Molodost && npm run dev"],
+      "port": 4321
+    }
+  ]
+}
